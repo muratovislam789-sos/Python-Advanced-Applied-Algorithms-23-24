@@ -1,0 +1,39 @@
+{% extends "main/base.html" %}
+
+{% block title %}Оформление заказа{% endblock title %}
+
+{% block content %}
+<div class="checkout-page">
+    <h1>Оформление заказа</h1>
+
+    <section class="checkout-order-summary">
+        <h2>Ваш заказ</h2>
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Количество</th>
+                    <th>Стоимость</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.item_total }} ₽</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p><strong>Общая сумма: {{ total_price }} ₽</strong></p>
+    </section>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Оформить заказ</button>
+    </form>
+    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+</div>
+{% endblock content %}
